@@ -1,0 +1,58 @@
+plugins {
+    id "com.android.application"
+}
+
+def webRoot = rootProject.projectDir.parentFile
+
+android {
+    namespace "id.tokoadrian.kasir"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "id.tokoadrian.kasir"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+        }
+        debug {
+            applicationIdSuffix ""
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+}
+
+tasks.register("copyWebAssets", Copy) {
+    from(webRoot) {
+        include "index.html", "manifest.json", "sw.js", "icon-192.png", "icon-512.png"
+    }
+    into layout.projectDirectory.dir("src/main/assets/www")
+}
+
+tasks.named("preBuild").configure { dependsOn("copyWebAssets") }
+
+configurations.configureEach {
+    exclude group: "org.jetbrains.kotlin", module: "kotlin-stdlib-jdk7"
+    exclude group: "org.jetbrains.kotlin", module: "kotlin-stdlib-jdk8"
+}
+
+dependencies {
+    implementation "androidx.appcompat:appcompat:1.7.0"
+    implementation "androidx.core:core:1.13.1"
+    implementation "androidx.webkit:webkit:1.11.0"
+    testImplementation "junit:junit:4.13.2"
+}
