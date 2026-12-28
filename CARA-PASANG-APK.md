@@ -2,6 +2,8 @@
 
 Aplikasi web (PWA) tetap bisa dipakai seperti biasa. File APK ini untuk tablet Android, supaya pembayaran QRIS bisa **dibacakan suaranya** seperti soundbox.
 
+Versi 1.1 memakai tampilan kasir yang lebih baru. Nama file APK tetap `TokoAdrian-kasir-debug.apk`. Kalau tablet sudah terpasang versi suara sebelumnya, pasang APK baru ini di atasnya. Data kasir di aplikasi biasanya tetap ada.
+
 Kasir di dalam aplikasi tetap jalan tanpa WiFi toko. Notifikasi pembayaran dari GoPay Merchant atau ShopeePay tetap butuh internet di tablet, misalnya data seluler atau hotspot HP.
 
 Data kasir di PWA dan di APK tersimpan terpisah. Kalau sebelumnya memakai versi web, unduh backup di tab **Rekap**, lalu pulihkan di aplikasi APK.
@@ -41,3 +43,11 @@ Nama menu bisa sedikit beda antar tablet. Cari **Akses notifikasi**, **Notificat
 Setelah itu, setiap pembayaran QRIS yang masuk akan dibacakan, misalnya *Pembayaran masuk, lima puluh ribu rupiah*. Chat, promo, dan pesanan makanan tidak dibacakan.
 
 Suara bisa dimatikan kapan saja dari tombol **Suara nyala / Suara mati** di atas layar kasir.
+
+## 5. Atur tampilan kasir
+
+1. Di layar kasir, tekan **Tampilan**. Bisa juga lewat tombol **Suara**, bagian **Tampilan kasir**.
+2. Nyalakan atau matikan **Animasi tampilan**.
+3. Pilih warna kulit, misalnya Hijau toko, Biru laut, Senja, Kopi, Malam, atau Arang.
+4. Pilih **2 kolom** (kotak besar), **4 kolom**, atau **8 kolom** (kotak kecil, muat lebih banyak barang).
+5. Pilihan ini diingat di tablet.
