@@ -5,13 +5,16 @@ import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
+import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
 import android.print.PrintAttributes;
 import android.print.PrintDocumentAdapter;
 import android.print.PrintManager;
 import android.view.View;
+import android.view.Window;
 import android.view.WindowManager;
+import android.widget.LinearLayout;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
@@ -44,7 +47,12 @@ public class MainActivity extends AppCompatActivity {
     private WebView webView;
     private TextView accessBanner;
     private Button voiceChip;
+    private Button settingsBtn;
+    private Button tampilanBtn;
+    private LinearLayout toolbar;
+    private TextView toolbarTitle;
     private ValueCallback<Uri[]> fileCallback;
+    private boolean pageReady;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
@@ -56,14 +64,19 @@ public class MainActivity extends AppCompatActivity {
         webView = findViewById(R.id.webview);
         accessBanner = findViewById(R.id.accessBanner);
         voiceChip = findViewById(R.id.voiceChip);
-        Button settingsBtn = findViewById(R.id.settingsBtn);
+        settingsBtn = findViewById(R.id.settingsBtn);
+        tampilanBtn = findViewById(R.id.tampilanBtn);
+        toolbar = findViewById(R.id.toolbar);
+        toolbarTitle = findViewById(R.id.toolbarTitle);
 
         voiceChip.setOnClickListener(v -> {
             AppPrefs.setVoiceEnabled(this, !AppPrefs.isVoiceEnabled(this));
             refreshChrome();
         });
         settingsBtn.setOnClickListener(v -> startActivity(new Intent(this, SettingsActivity.class)));
+        tampilanBtn.setOnClickListener(v -> openAppearancePanel());
         accessBanner.setOnClickListener(v -> NotificationAccess.openSettings(this));
+        applyNativeChrome(AppPrefs.uiSkin(this));
 
         WebViewAssetLoader assetLoader = new WebViewAssetLoader.Builder()
                 .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
@@ -83,6 +96,12 @@ public class MainActivity extends AppCompatActivity {
 
         webView.addJavascriptInterface(new KasirBridge(), "AndroidKasir");
         webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                pageReady = true;
+                applyUiPrefsToPage();
+            }
+
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 return assetLoader.shouldInterceptRequest(request.getUrl());
@@ -136,6 +155,8 @@ public class MainActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         refreshChrome();
+        applyNativeChrome(AppPrefs.uiSkin(this));
+        applyUiPrefsToPage();
     }
 
     @Override
@@ -162,6 +183,49 @@ public class MainActivity extends AppCompatActivity {
         voiceChip.setText(voice ? R.string.voice_on : R.string.voice_off);
         boolean access = NotificationAccess.isEnabled(this);
         accessBanner.setVisibility(access ? View.GONE : View.VISIBLE);
+    }
+
+    private void openAppearancePanel() {
+        if (webView == null) {
+            return;
+        }
+        webView.evaluateJavascript("window.bukaTampilan&&window.bukaTampilan()", null);
+    }
+
+    private void applyUiPrefsToPage() {
+        if (webView == null || !pageReady) {
+            return;
+        }
+        String json = AppPrefs.uiPrefsJson(this);
+        webView.evaluateJavascript(
+                "window.terapTampilanDariNative&&window.terapTampilanDariNative(" + json + ")",
+                null
+        );
+    }
+
+    private void applyNativeChrome(String skin) {
+        String safeSkin = UiLook.skin(skin);
+        int accent = Color.parseColor(UiLook.chromeColor(safeSkin));
+        int accentFg = Color.parseColor(UiLook.chromeForeground(safeSkin));
+        if (toolbar != null) {
+            toolbar.setBackgroundColor(accent);
+        }
+        if (toolbarTitle != null) {
+            toolbarTitle.setTextColor(accentFg);
+        }
+        if (voiceChip != null) {
+            voiceChip.setTextColor(accent);
+        }
+        if (settingsBtn != null) {
+            settingsBtn.setTextColor(accent);
+        }
+        if (tampilanBtn != null) {
+            tampilanBtn.setTextColor(accent);
+        }
+        Window window = getWindow();
+        if (window != null) {
+            window.setStatusBarColor(accent);
+        }
     }
 
     private void maybeAskNotificationPermission() {
@@ -281,6 +345,22 @@ public class MainActivity extends AppCompatActivity {
         @JavascriptInterface
         public void printReceipt() {
             runOnUiThread(MainActivity.this::printPage);
+        }
+
+        @JavascriptInterface
+        public String getUiPrefs() {
+            return AppPrefs.uiPrefsJson(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public void saveUiPrefs(String json) {
+            AppPrefs.saveUiPrefsJson(MainActivity.this, json);
+            runOnUiThread(() -> applyNativeChrome(AppPrefs.uiSkin(MainActivity.this)));
+        }
+
+        @JavascriptInterface
+        public void setChrome(String color, boolean darkSkin) {
+            runOnUiThread(() -> applyNativeChrome(AppPrefs.uiSkin(MainActivity.this)));
         }
     }
 }

@@ -18,6 +18,7 @@
         android:paddingBottom="6dp">
 
         <TextView
+            android:id="@+id/toolbarTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -31,9 +32,21 @@
             android:layout_width="wrap_content"
             android:layout_height="40dp"
             android:minWidth="0dp"
-            android:paddingLeft="12dp"
-            android:paddingRight="12dp"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
             android:text="@string/voice_on"
+            android:textAllCaps="false"
+            android:textColor="@color/accent" />
+
+        <Button
+            android:id="@+id/tampilanBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginLeft="6dp"
+            android:minWidth="0dp"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:text="@string/toolbar_appearance"
             android:textAllCaps="false"
             android:textColor="@color/accent" />
 
@@ -43,8 +56,8 @@
             android:layout_height="40dp"
             android:layout_marginLeft="6dp"
             android:minWidth="0dp"
-            android:paddingLeft="12dp"
-            android:paddingRight="12dp"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
             android:text="@string/toolbar_settings"
             android:textAllCaps="false"
             android:textColor="@color/accent" />

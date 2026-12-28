@@ -3,6 +3,15 @@
     <string name="app_name">Toko Adrian</string>
     <string name="settings_title">Pengumuman pembayaran</string>
     <string name="toolbar_settings">Suara</string>
+    <string name="toolbar_appearance">Tampilan</string>
+    <string name="appearance_title">Tampilan kasir</string>
+    <string name="appearance_help">Atur animasi, warna kulit, dan jumlah kolom barang. Pilihan ini diingat di tablet.</string>
+    <string name="animation_toggle">Animasi tampilan</string>
+    <string name="skin_label">Warna kulit</string>
+    <string name="columns_label">Kolom barang</string>
+    <string name="columns_2">2 kolom · besar</string>
+    <string name="columns_4">4 kolom · sedang</string>
+    <string name="columns_8">8 kolom · kecil</string>
     <string name="voice_on">Suara nyala</string>
     <string name="voice_off">Suara mati</string>
     <string name="access_needed">Izinkan akses notifikasi supaya pembayaran QRIS bisa diumumkan.</string>
