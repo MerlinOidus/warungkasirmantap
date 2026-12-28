@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_title"
+            android:textColor="@color/accent"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Aplikasi ini membacakan pembayaran QRIS yang masuk ke GoPay Merchant, ShopeePay / Shopee Partner, dan aplikasi merchant sejenis. Kasir tetap jalan tanpa internet. Notifikasi pembayaran tetap butuh data seluler atau hotspot."
+            android:textColor="@color/fg"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/accessStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@color/card"
+            android:padding="12dp"
+            android:textColor="@color/fg"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/grantAccess"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="@color/accent"
+            android:text="@string/grant_access"
+            android:textAllCaps="false"
+            android:textColor="@color/accent_fg" />
+
+        <Switch
+            android:id="@+id/voiceSwitch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:padding="8dp"
+            android:text="@string/voice_toggle"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/testVoice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="@color/accent"
+            android:text="@string/test_voice"
+            android:textAllCaps="false"
+            android:textColor="@color/accent_fg" />
+
+        <Button
+            android:id="@+id/openTts"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/open_tts"
+            android:textAllCaps="false" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/last_announcement"
+            android:textColor="@color/muted"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/lastAnnouncement"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:background="@color/card"
+            android:padding="12dp"
+            android:textColor="@color/fg"
+            android:textSize="16sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Cara izinkan akses notifikasi:\n1. Tekan tombol hijau di atas.\n2. Pilih Toko Adrian.\n3. Nyalakan izinkan akses notifikasi.\n4. Kalau Android menampilkan peringatan, pilih izinkan.\n\nLalu buka GoPay Merchant atau Shopee Partner, pastikan notifikasi pembayaran menyala."
+            android:textColor="@color/fg"
+            android:textSize="15sp" />
+    </LinearLayout>
+</ScrollView>

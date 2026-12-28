@@ -475,8 +475,10 @@ $("pulihkan").onclick=()=>{try{const d=JSON.parse($("backupTxt").value);if(!d.ba
 
 
 $("downloadBackup").onclick=()=>{const d=new Date(),tgl=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-  const blob=new Blob([JSON.stringify(S,null,1)],{type:"application/json"}),a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);a.download="backup-toko-"+tgl+".json";document.body.appendChild(a);a.click();a.remove();
+  const nama="backup-toko-"+tgl+".json",isi=JSON.stringify(S,null,1);
+  if(window.AndroidKasir&&AndroidKasir.saveBackup){AndroidKasir.saveBackup(isi,nama);toast("Backup tersimpan di folder Download");return}
+  const blob=new Blob([isi],{type:"application/json"}),a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=nama;document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast("Backup tersimpan di folder Download")};
 $("fileBackup").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
   r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.barang)throw 0;S=d;rapikan();save();cart={};isiToko();render();toast("Data dipulihkan dari file")}catch(err){toast("File backup tidak valid")}e.target.value=""};r.readAsText(f)};
@@ -503,7 +505,7 @@ function cetakRawbt(x){const s=strukTeks(x),E="\x1b",GS="\x1d";
 function cetakPdf(x){const s=strukTeks(x),c=t=>{const p=Math.max(0,Math.floor((32-t.length)/2));return " ".repeat(p)+t};
   let el=$("printArea");if(!el){el=document.createElement("div");el.id="printArea";document.body.appendChild(el)}
   el.textContent=[c(s.nama),s.alamat?c(s.alamat):null,s.body,c(s.footer)].filter(v=>v!==null).join("\n");
-  setTimeout(()=>window.print(),50)}
+  setTimeout(()=>{if(window.AndroidKasir&&AndroidKasir.printReceipt)AndroidKasir.printReceipt();else window.print()},50)}
 function tampilCetak(tx,pesan){trxCetak=tx;$("habisBayarTxt").textContent=(pesan||"Tersimpan.")+" Total "+rp(tx.total)+(tx.jenis==="tunai"&&tx.kembali?" · kembalian "+rp(tx.kembali):"");$("habisBayar").hidden=false}
 $("cetakRawbt").onclick=()=>{if(trxCetak)cetakRawbt(trxCetak)};
 $("cetakPdf").onclick=()=>{if(trxCetak)cetakPdf(trxCetak)};

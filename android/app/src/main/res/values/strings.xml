@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Toko Adrian</string>
+    <string name="settings_title">Pengumuman pembayaran</string>
+    <string name="toolbar_settings">Suara</string>
+    <string name="voice_on">Suara nyala</string>
+    <string name="voice_off">Suara mati</string>
+    <string name="access_needed">Izinkan akses notifikasi supaya pembayaran QRIS bisa diumumkan.</string>
+    <string name="access_ok">Akses notifikasi sudah aktif.</string>
+    <string name="grant_access">Izinkan akses notifikasi</string>
+    <string name="voice_toggle">Umumkan pembayaran dengan suara</string>
+    <string name="test_voice">Tes suara: lima puluh ribu</string>
+    <string name="open_tts">Pengaturan suara Android</string>
+    <string name="setup_title">Aktifkan pengumuman pembayaran</string>
+    <string name="setup_body">Aplikasi ini bisa berbicara seperti soundbox QRIS. Supaya bisa mendengar notifikasi GoPay Merchant atau ShopeePay, Android perlu izin akses notifikasi.\n\nAplikasi hanya mengumumkan pembayaran yang masuk. Chat dan notifikasi lain tidak dibacakan.\n\nKasir tetap bisa dipakai tanpa izin ini. Tablet perlu internet (data atau hotspot) supaya notifikasi pembayaran sampai.</string>
+    <string name="setup_later">Nanti saja</string>
+    <string name="listener_status">Toko Adrian siap mengumumkan pembayaran QRIS</string>
+    <string name="listener_channel">Pengumuman pembayaran</string>
+    <string name="last_announcement">Pengumuman terakhir</string>
+    <string name="no_announcement">Belum ada pembayaran yang diumumkan.</string>
+    <string name="backup_saved">Backup tersimpan di folder Download</string>
+    <string name="backup_failed">Backup gagal disimpan</string>
+    <string name="tts_missing">Suara Indonesia belum siap. Buka pengaturan suara Android, lalu pasang bahasa Indonesia.</string>
+</resources>
